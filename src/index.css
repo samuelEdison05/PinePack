@@ -1,0 +1,1374 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:    "Outfit",             ui-sans-serif, system-ui, sans-serif;
+  --font-serif:   "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono:    "Fira Code",          ui-monospace, monospace;
+  --color-amber-500: #B8962E;
+}
+
+:root { color-scheme: dark; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background-color: #06050C;
+  color: #F5E8C7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+html, body { max-width: 100vw; }
+
+* { box-sizing: border-box; }
+img, video, svg { max-width: 100%; }
+canvas, video { transform: translateZ(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+* { -webkit-tap-highlight-color: rgba(184,150,46,0.14); }
+
+@media (hover: none) {
+  *:hover { transition: none !important; }
+}
+
+@keyframes pp-rise-in  { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes pp-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pp-scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes pp-slide-x  { from { opacity: 0; transform: translate3d(-14px, 0, 0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+
+@media (max-width: 768px) {
+  .pp-mobile-rise   { animation: pp-rise-in  0.7s cubic-bezier(0.22,1,0.36,1) both; }
+  .pp-mobile-fade   { animation: pp-fade-in  0.8s ease both; }
+  .pp-mobile-scale  { animation: pp-scale-in 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+  .pp-mobile-slide  { animation: pp-slide-x  0.65s cubic-bezier(0.22,1,0.36,1) both; }
+
+  .pp-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .pp-stagger > *:nth-child(2) { animation-delay: 0.12s; }
+  .pp-stagger > *:nth-child(3) { animation-delay: 0.19s; }
+  .pp-stagger > *:nth-child(4) { animation-delay: 0.26s; }
+  .pp-stagger > *:nth-child(5) { animation-delay: 0.33s; }
+  .pp-stagger > *:nth-child(6) { animation-delay: 0.40s; }
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #B8962E, rgba(184,150,46,0.3)); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #DBC77A; }
+
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.32s; }
+.reveal-delay-4 { transition-delay: 0.46s; }
+
+.glass-far { backdrop-filter: blur(8px) saturate(1.4); -webkit-backdrop-filter: blur(8px) saturate(1.4); background: rgba(6, 6, 8, 0.55); border: 1px solid rgba(255, 255, 255, 0.06); }
+.glass-mid { backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); background: rgba(6, 6, 8, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+.glass-near { backdrop-filter: blur(28px) saturate(1.8); -webkit-backdrop-filter: blur(28px) saturate(1.8); background: rgba(8, 7, 12, 0.78); border: 1px solid rgba(184, 150, 46, 0.28); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -1px 0 rgba(0, 0, 0, 0.3); }
+.glass-top { backdrop-filter: blur(40px) saturate(2.0); -webkit-backdrop-filter: blur(40px) saturate(2.0); background: rgba(10, 9, 14, 0.84); border: 1px solid rgba(184, 150, 46, 0.38); box-shadow: 0 16px 56px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 -1px 0 rgba(0, 0, 0, 0.3); transition: all 0.3s ease; }
+.glass-top:hover { background: rgba(14, 13, 20, 0.90); border-color: rgba(184, 150, 46, 0.55); box-shadow: 0 20px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.13); }
+
+.glass-shine::before { content: ''; position: absolute; top: 0; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13) 40%, rgba(255, 255, 255, 0.13) 60%, transparent); pointer-events: none; }
+
+@keyframes gold-breathe {
+  0%   { opacity: 0.75; transform: scale(1); }
+  50%  { opacity: 1;    transform: scale(1.2); }
+  100% { opacity: 0.75; transform: scale(1); }
+}
+.gold-dot { animation: gold-breathe 2.8s ease-in-out infinite; background: #B8962E; border-radius: 50%; }
+
+@keyframes gold-sweep {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-gold { background: linear-gradient(90deg, #B8962E 0%, #DBC77A 40%, #B8962E 55%, #9A7A1E 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gold-sweep 3.5s linear infinite; }
+
+@keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.line-grow { transform-origin: left center; animation: line-grow 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+
+@keyframes float-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+@keyframes card-shine {
+  0%   { left: -80%; }
+  100% { left: 130%; }
+}
+.card-shine-wrap { position: relative; overflow: hidden; }
+.card-shine-wrap::after { content: ''; position: absolute; top: 0; left: -80%; width: 60%; height: 100%; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.06) 50%, transparent 80%); pointer-events: none; }
+.card-shine-wrap:hover::after { animation: card-shine 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+
+.mag-btn { display: inline-flex; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+
+@keyframes ambient-float-1 {
+  0%   { transform: translate(0,0) scale(1); opacity: 0.06; }
+  33%  { transform: translate(40px,-30px) scale(1.15); opacity: 0.10; }
+  66%  { transform: translate(-20px,20px) scale(0.92); opacity: 0.07; }
+  100% { transform: translate(0,0) scale(1); opacity: 0.06; }
+}
+@keyframes ambient-float-2 {
+  0%   { transform: translate(0,0) scale(1); opacity: 0.05; }
+  50%  { transform: translate(-50px,40px) scale(1.2); opacity: 0.09; }
+  100% { transform: translate(0,0) scale(1); opacity: 0.05; }
+}
+.ambient-orb-1 { position: fixed; pointer-events: none; z-index: 0; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,150,46,0.18) 0%, transparent 70%); top: 10%; left: 15%; animation: ambient-float-1 18s ease-in-out infinite; filter: blur(60px); will-change: transform, opacity; }
+.ambient-orb-2 { position: fixed; pointer-events: none; z-index: 0; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(184,150,46,0.12) 0%, transparent 70%); bottom: 20%; right: 10%; animation: ambient-float-2 22s ease-in-out infinite; filter: blur(70px); will-change: transform, opacity; }
+
+@media (max-width: 768px) {
+  .glass-top  { backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+  .glass-near { backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); }
+  .glass-mid  { backdrop-filter: blur(10px) saturate(1.4); -webkit-backdrop-filter: blur(10px) saturate(1.4); }
+  .ambient-orb-1 { width: 380px; height: 380px; filter: blur(48px); }
+  .ambient-orb-2 { width: 320px; height: 320px; filter: blur(52px); }
+}
+
+img, video {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(184,150,46,0.08) 0%, transparent 65%); pointer-events: none; z-index: 1; transform: translate(-50%, -50%); transition: transform 0.12s ease; filter: blur(8px); }
+}
+
+@keyframes clientTicker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 4rem);
+  padding-right: clamp(1.25rem, 4vw, 4rem);
+}
+
+body {
+  line-height: 1.6;
+  word-spacing: 0.02em;
+}
+h1, h2, h3, h4 {
+  word-spacing: -0.02em;
+  letter-spacing: -0.01em;
+}
+p {
+  line-height: 1.85;
+  margin-bottom: 0;
+}
+section {
+  position: relative;
+}
+.section-container > * + * {
+  margin-top: 0;
+}
+nav a { letter-spacing: 0.06em; }
+.hero-content { gap: 1.5rem; }
+.card-content p { margin-bottom: 0.75rem; }
+.card-content p:last-child { margin-bottom: 0; }
+.stats-row { gap: 2rem; }
+a[href], button { letter-spacing: 0.05em; }
+input, textarea { line-height: 1.5; }
+
+/* ╔═══════════════════════════════════════════════════════════════════════════╗
+   ║  UNIVERSAL RESPONSIVE POLISH — tablet & mobile (desktop untouched)        ║
+   ║  Preserves existing layouts, only fixes overflow / crushing / touch bugs. ║
+   ╚═══════════════════════════════════════════════════════════════════════════╝ */
+
+/* Prevent horizontal scroll across the whole document on any device */
+html, body, #root { overflow-x: clip; }
+
+/* Touch-friendly hit targets on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  nav a, nav button,
+  #contact button[type="submit"],
+  a[href^="#contact"], a[href^="tel"], a[href^="mailto"] {
+    min-height: 44px;
+  }
+}
+
+/* ── TABLET ≤ 1024px ───────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Section containers get a touch more breathing room at tablet */
+  .section-container { padding-left: clamp(1.5rem, 4vw, 3rem); padding-right: clamp(1.5rem, 4vw, 3rem); }
+}
+
+/* ── SMALL TABLET / LARGE PHONE ≤ 768px ────────────────────────────────── */
+@media (max-width: 768px) {
+  .section-container { padding-left: clamp(1.25rem, 5vw, 2rem); padding-right: clamp(1.25rem, 5vw, 2rem); }
+
+  /* ClientBar "Trusted Across" label would overlap the ticker on narrow screens */
+  .pp-trusted-label { display: none !important; }
+
+  /* Keep all sections clipped so transforms on hover cards never spill sideways */
+  section { overflow-x: clip; }
+
+  /* Footer giant text sized for portrait tablet so PINE/PACK fit comfortably */
+  .pp-ftr-size { font-size: clamp(4rem, 20vw, 12rem) !important; }
+
+  /* Product modal — breathing room on tablet (existing min(760px,100vw-2rem) is fine) */
+  .pp-modal-scroll { max-height: calc(100vh - 2rem) !important; max-height: calc(100svh - 2rem) !important; }
+
+  /* Industries "Service Areas" pill — let it wrap nicely instead of forcing one line */
+  #industries .rounded-full, #industries [style*="border-radius: 999"] { border-radius: 18px; }
+}
+
+/* ── MOBILE ≤ 640px ────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .section-container { padding-left: 18px; padding-right: 18px; }
+
+  /* Typography safety — long words wrap instead of overflowing */
+  h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+
+  /* Hero title: cap very-large clamp minimums so it fits narrow phones */
+  #home h1 { font-size: clamp(3rem, 15vw, 7rem) !important; }
+
+  /* Hero CTAs - tidy spacing so buttons don't crowd on wrap */
+  #home .flex.flex-wrap.items-center.justify-center { gap: 0.75rem !important; }
+
+  /* Modal close button — inset safer on mobile */
+  .pp-modal-close { top: 10px !important; right: 10px !important; }
+
+  /* FAQ huge "?" watermark — cap so it never produces sideways scroll */
+  #faq [style*="font-size: clamp(16rem"] { font-size: clamp(9rem, 40vw, 18rem) !important; }
+  #faq [style*="clamp(16rem"] { font-size: clamp(9rem, 40vw, 18rem) !important; }
+
+  /* Services vertical panels should not force full-viewport min-height on mobile */
+  #services [style*="minHeight: '520px'"] { min-height: clamp(320px, 60vh, 480px) !important; }
+
+  /* Contact form submit — full width is friendlier on small screens */
+  #contact button[type="submit"] { width: 100%; justify-content: center; }
+
+  /* Footer info row — stack pieces on very small screens */
+  footer .flex.flex-wrap.items-center.justify-between { justify-content: center; text-align: center; }
+}
+
+/* ── ULTRA NARROW ≤ 400px ──────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .section-container { padding-left: 14px; padding-right: 14px; }
+  .pp-ftr-size { font-size: clamp(2.6rem, 22vw, 6rem) !important; }
+  #home h1 { font-size: clamp(2.6rem, 14vw, 5.5rem) !important; }
+}
+
+/* ╔═══════════════════════════════════════════════════════════════════════════╗
+   ║  MOBILE-ONLY ALIGNMENT — everything centered below tablet breakpoint      ║
+   ║  Applies to ≤ 768px only. Desktop (≥1024px) stays exactly as designed.    ║
+   ╚═══════════════════════════════════════════════════════════════════════════╝ */
+@media (max-width: 768px) {
+
+  /* All section headings & subheadings → centered on mobile */
+  #home h1, #home h2, #home p,
+  #about h1, #about h2, #about h3, #about p,
+  #products h1, #products h2, #products h3, #products p,
+  #quality h1, #quality h2, #quality h3, #quality p,
+  #services h1, #services h2, #services h3, #services p,
+  #industries h1, #industries h2, #industries h3, #industries p,
+  #faq h1, #faq h2, #faq h3,
+  #contact h1, #contact h2, #contact h3 {
+    text-align: center !important;
+  }
+
+  /* Eyebrow chips / pills / tag rows — center inline-flex wrappers */
+  #about > div .inline-flex,
+  #products .inline-flex,
+  #quality .inline-flex,
+  #services .inline-flex,
+  #industries .inline-flex,
+  #faq .inline-flex,
+  #contact .inline-flex {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Section-level wrapper rows that render eyebrow/divider on a single flex line */
+  #contact > div > div.flex.items-center[style*="gap: 14"],
+  #products motion-div,
+  section > .section-container > .flex.items-center:not(.grid *) {
+    justify-content: center !important;
+  }
+
+  /* Section-wide paragraphs — center by default on mobile */
+  section .section-container > p,
+  section .section-container > div > p {
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Feature list labels / body copy / row-level paragraphs (not card internals) */
+  #about p, #products p, #quality p, #services p,
+  #industries p, #faq p, #contact p {
+    text-align: center;
+  }
+
+  /* Form fields keep left alignment — override the above for inputs/labels */
+  #contact form, #contact form *, #contact input, #contact textarea,
+  #contact label, #contact form p, #contact form h3 {
+    text-align: left !important;
+  }
+
+  /* Card internals stay left-aligned so text inside cards reads naturally */
+  #industries .grid > * p,
+  #products .grid > * p, #products .grid > * h3,
+  #quality .grid > * p, #quality .grid > * h3,
+  #faq article p, #faq article h3 {
+    text-align: left !important;
+  }
+
+  /* Centered CTAs — buttons and anchor pills positioned on their own line */
+  a[href^="#contact"], a[href^="tel"], a[href^="mailto"],
+  #contact button[type="submit"] {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Flex CTA rows (Request Quote + Call) → center the row */
+  #home .flex.flex-wrap.items-center.justify-center,
+  #products .text-center,
+  #services .flex.items-center.justify-between.flex-wrap,
+  #about .flex.flex-wrap,
+  #contact button[type="submit"] {
+    justify-content: center !important;
+  }
+
+  /* Direct-lines rows in Contact — keep label/value but wrap and center rows */
+  #contact [style*="borderTop"][style*="rgba(184,150,46"] {
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  /* Contact LEFT column — heading + paragraph centered on mobile */
+  #contact .grid > div:first-child { text-align: center; }
+  #contact .grid > div:first-child p { margin-left: auto; margin-right: auto; }
+
+  /* Services mobile card — center card inner text */
+  #services .md\:hidden.grid h3 { text-align: left !important; }
+
+  /* Footer — center PINE/PACK wrapper and info row already handled, ensure bottom bar centered */
+  footer .flex.flex-col, footer .flex.flex-row { text-align: center; }
+
+  /* About feature list — center feature labels + descriptions */
+  #about .grid h3, #about .grid p { text-align: center !important; }
+
+  /* Big statement headings that span multi-line SplitText — center wrap */
+  #contact [class*="SplitText"], #contact h2 {
+    text-align: center !important;
+    display: block;
+  }
+
+  /* Center the ISPM-15 certified hero card content */
+  #quality .grid > *:first-child,
+  #quality .grid > *:first-child * {
+    text-align: center !important;
+  }
+  #quality .grid > *:first-child .inline-flex,
+  #quality .grid > *:first-child [style*="border-radius: 999"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* MOBILE COMFORT PADDING - padding & centering for phones only (desktop untouched) */
+@media (max-width: 768px) {
+
+  .section-container,
+  #about > div > div > div,
+  #about section > div > div {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  #home [style*="padding-left"],
+  #about [style*="padding-left: clamp"],
+  #products [style*="padding-left: clamp"],
+  #services [style*="padding-left: clamp"],
+  #quality [style*="padding-left: clamp"],
+  #industries [style*="padding-left: clamp"],
+  #faq [style*="padding-left: clamp"],
+  #contact [style*="padding-left: clamp"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  h1, h2, h3, h4 {
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  section p, section li {
+    max-width: 54ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #products .grid > * p,
+  #services .grid > * p,
+  #quality .grid > * p,
+  #industries .grid > * p,
+  #faq article p,
+  #contact form p {
+    max-width: none;
+  }
+
+  a[href^="#contact"],
+  a[href^="tel"],
+  a[href^="mailto"],
+  #contact button[type="submit"],
+  #home a.inline-flex,
+  #about a.inline-flex,
+  #products a.inline-flex,
+  #services a.inline-flex {
+    display: inline-flex !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #home .flex.flex-wrap.items-center,
+  #about .flex.flex-wrap,
+  #products .flex.flex-wrap,
+  #contact .flex.flex-wrap {
+    justify-content: center !important;
+    gap: 14px !important;
+  }
+
+  section .inline-flex.items-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #home h1 { font-size: clamp(2rem, 9.5vw, 3.6rem) !important; }
+  #about h2 { font-size: clamp(2.2rem, 10vw, 3.6rem) !important; }
+
+  #home .inline-flex, #about .inline-flex,
+  #products .inline-flex, #services .inline-flex,
+  #quality .inline-flex, #industries .inline-flex,
+  #faq .inline-flex, #contact .inline-flex {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .section-container,
+  #about > div > div > div,
+  #home [style*="padding-left"],
+  #about [style*="padding-left: clamp"],
+  #products [style*="padding-left: clamp"],
+  #services [style*="padding-left: clamp"],
+  #quality [style*="padding-left: clamp"],
+  #industries [style*="padding-left: clamp"],
+  #faq [style*="padding-left: clamp"],
+  #contact [style*="padding-left: clamp"] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+/* MOBILE WORD-SPACING FIX — restore comfortable gaps between words, tokens, and bolded spans */
+@media (max-width: 768px) {
+  body,
+  section p,
+  section li,
+  section span,
+  section strong,
+  section b {
+    word-spacing: normal !important;
+    letter-spacing: normal;
+  }
+
+  /* Ensure bolded embedded words never collapse against surrounding text */
+  section p strong,
+  section p b,
+  section li strong,
+  section li b {
+    padding: 0 0.05em;
+  }
+
+  /* Headings — allow natural space, keep display tightness subtle */
+  h1, h2, h3, h4 {
+    word-spacing: 0.04em !important;
+    letter-spacing: -0.005em;
+  }
+
+  /* Flex-wrap heading rows (About "Dubai's Wood Packaging Manufacturer") — more gap between tokens */
+  #about [style*="flexWrap"][style*="baseline"],
+  #home [style*="flexWrap"][style*="baseline"] {
+    gap: 0.35em 0.55em !important;
+  }
+
+  /* Button / CTA text — keep the wide letter-spacing but restore real spaces between words */
+  .font-mono.uppercase,
+  [class*="tracking-"] {
+    word-spacing: 0.15em;
+  }
+}
+
+/* MOBILE DOT+LABEL ROW FIX — center the whole flex group (gold dot + text) */
+@media (max-width: 768px) {
+  #quality .flex.items-center.gap-3,
+  #about .flex.items-center.gap-3,
+  #products .flex.items-center.gap-3,
+  #services .flex.items-center.gap-3,
+  #industries .flex.items-center.gap-3,
+  #faq .flex.items-center.gap-3,
+  #contact .flex.items-center.gap-3 {
+    justify-content: center !important;
+  }
+
+  /* Checklist / feature items inside cards stay left-aligned (these are list content, not labels) */
+  #quality .flex.flex-col > div.flex.items-start,
+  #about .flex.flex-col > div.flex.items-start,
+  #products .flex.flex-col > div.flex.items-start,
+  #services .flex.flex-col > div.flex.items-start,
+  #industries .flex.flex-col > div.flex.items-start,
+  #faq .flex.flex-col > div.flex.items-start {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+/* ╔═══════════════════════════════════════════════════════════════════════════╗
+   ║  FULL RESPONSIVE OVERHAUL — TABLET + MOBILE (DESKTOP UNTOUCHED)           ║
+   ║  Appended layer. Desktop ≥1025px is unaffected by everything below.       ║
+   ║  Breakpoints:                                                             ║
+   ║     1024px  → large tablet / small laptop                                 ║
+   ║     900px   → tablet landscape                                            ║
+   ║     768px   → tablet portrait / large phone                               ║
+   ║     640px   → standard phone                                              ║
+   ║     480px   → small phone                                                 ║
+   ║     380px   → ultra narrow phone                                          ║
+   ╚═══════════════════════════════════════════════════════════════════════════╝ */
+
+/* Universal: prevent any horizontal overflow on tablet/mobile */
+@media (max-width: 1024px) {
+  html, body, #root { overflow-x: hidden !important; max-width: 100vw; }
+  * { max-width: 100%; }
+  img, video, canvas, svg, iframe { max-width: 100%; height: auto; }
+  canvas { max-width: 100vw; }
+
+  /* Kill any element that accidentally exceeds viewport width */
+  body *:not(canvas):not(video):not(iframe) {
+    max-width: 100vw;
+  }
+}
+
+/* ── LARGE TABLET / SMALL LAPTOP (≤1024px) ─────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Section vertical rhythm tuned down for tablet */
+  section { padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+
+  /* Hero headline — prevent gigantic font on tablet */
+  #home h1 { font-size: clamp(3rem, 10vw, 6rem) !important; line-height: 1.05 !important; }
+  #home p  { font-size: clamp(1rem, 2.2vw, 1.25rem) !important; }
+
+  /* About headline scales down */
+  #about h2 { font-size: clamp(2.5rem, 7vw, 5rem) !important; line-height: 1.1 !important; }
+
+  /* Quality ISPM-15 giant hero */
+  #quality h2, #quality h1 { font-size: clamp(2.5rem, 8vw, 6rem) !important; line-height: 1.05 !important; }
+
+  /* Contact heading */
+  #contact h2 { font-size: clamp(2.2rem, 7vw, 5rem) !important; line-height: 1.1 !important; }
+
+  /* Products 2x3 grid becomes 2 columns on tablet */
+  #products .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+
+  /* Industries grid: 8 cards → 3 columns at tablet */
+  #industries .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+
+  /* FAQ 12-col editorial grid → 1 column stacked */
+  #faq .grid-cols-12,
+  #faq [class*="grid-cols-12"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+  #faq [class*="col-span-"] { grid-column: 1 / -1 !important; }
+
+  /* About 1.38fr/1fr split → single column on tablet */
+  #about [class*="grid-cols"][class*="1.38fr"],
+  #about .grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+
+  /* Services horizontal accordion → vertical stack on tablet */
+  #services [style*="height: '72vh'"],
+  #services [style*="height:72vh"] { height: auto !important; min-height: auto !important; }
+  #services .flex[style*="flex-direction"],
+  #services .flex:not(.flex-col) {
+    flex-direction: column !important;
+  }
+  #services [style*="flex: "][style*="0 0"] {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 180px !important;
+  }
+
+  /* Footer giant PINE/PACK */
+  .pp-ftr-size { font-size: clamp(3.5rem, 18vw, 10rem) !important; line-height: 1 !important; }
+
+  /* Reduce ambient orbs on tablet so they don't overflow */
+  .ambient-orb-1 { width: 420px !important; height: 420px !important; top: 5% !important; left: 10% !important; }
+  .ambient-orb-2 { width: 360px !important; height: 360px !important; bottom: 15% !important; right: 5% !important; }
+
+  /* Timeline rail hidden below desktop */
+  .fixed.left-5, [class*="TimelineRail"] { display: none !important; }
+}
+
+/* ── TABLET LANDSCAPE (≤900px) ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  section { padding-top: clamp(2.5rem, 7vw, 5rem); padding-bottom: clamp(2.5rem, 7vw, 5rem); }
+
+  /* Products → 2 cols still works, tighter gaps */
+  #products .grid { gap: 16px !important; }
+
+  /* Industries → 2 cols on small tablet landscape */
+  #industries .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+}
+
+/* ── TABLET PORTRAIT / LARGE PHONE (≤768px) ────────────────────────────── */
+@media (max-width: 768px) {
+  /* Hero fine-tune */
+  #home { padding-top: 80px !important; padding-bottom: 40px !important; }
+  #home h1 { font-size: clamp(2.4rem, 11vw, 4.5rem) !important; }
+  #home p { font-size: clamp(0.95rem, 3.2vw, 1.15rem) !important; line-height: 1.6 !important; max-width: 42ch; margin-left: auto; margin-right: auto; }
+
+  /* Hero CTAs — stack vertically on very narrow screens with full-width buttons */
+  #home .flex.flex-wrap.items-center.justify-center {
+    flex-direction: column !important;
+    width: 100%;
+    gap: 12px !important;
+  }
+  #home .flex.flex-wrap.items-center.justify-center > * {
+    width: 100% !important;
+    max-width: 320px !important;
+    justify-content: center !important;
+  }
+
+  /* Nav mobile polish — ensure hamburger is touchable and visible */
+  nav { padding-left: 16px !important; padding-right: 16px !important; }
+  nav button[aria-label*="menu" i],
+  nav button[aria-label*="Menu" i] {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  /* Mobile drawer width adjustments */
+  nav [style*="width: 'min(320px"] { width: min(340px, 88vw) !important; }
+
+  /* Products → 2 columns still (tablet portrait), compact */
+  #products .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+
+  /* Industries → 2 columns */
+  #industries .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+
+  /* Product/Industry cards — tighter internal padding */
+  #products .grid > *,
+  #industries .grid > * {
+    padding: clamp(16px, 3.5vw, 24px) !important;
+  }
+
+  /* Services vertical stack — each panel is a clean block */
+  #services [style*="flex: "][style*="0 0"] {
+    min-height: 160px !important;
+    width: 100% !important;
+  }
+  #services [style*="minHeight: '520px'"],
+  #services [style*="minHeight:'520px'"] { min-height: 180px !important; }
+
+  /* Quality section cards — single column on phones */
+  #quality .grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+
+  /* FAQ items — tighter padding */
+  #faq article { padding: 18px !important; }
+  #faq h3 { font-size: clamp(1rem, 4.2vw, 1.25rem) !important; }
+
+  /* Contact form — full width inputs, comfortable spacing */
+  #contact .grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  #contact input, #contact textarea, #contact select {
+    width: 100% !important;
+    font-size: 16px !important; /* prevents iOS zoom on focus */
+    padding: 12px 14px !important;
+  }
+  #contact form { width: 100%; }
+  #contact form .grid,
+  #contact form [class*="grid-cols-2"] {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Footer — stack columns */
+  footer .grid { grid-template-columns: 1fr !important; gap: 24px !important; text-align: center; }
+  footer { padding-left: 20px !important; padding-right: 20px !important; }
+  .pp-ftr-size { font-size: clamp(3rem, 22vw, 9rem) !important; text-align: center; }
+
+  /* Ambient orbs: keep small so they never cause overflow */
+  .ambient-orb-1 { width: 280px !important; height: 280px !important; }
+  .ambient-orb-2 { width: 240px !important; height: 240px !important; }
+
+  /* Cursor glow off on touch (redundant safety) */
+  .cursor-glow { display: none !important; }
+
+  /* Ensure every modal / overlay respects viewport */
+  [role="dialog"], .pp-modal-scroll { width: min(100%, calc(100vw - 24px)) !important; }
+
+  /* Tablet/Mobile: reduce 3D canvas intensity by dimming its container */
+  canvas { opacity: 0.85; }
+}
+
+/* ── STANDARD PHONE (≤640px) ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  section { padding-top: clamp(2rem, 6vw, 3.5rem); padding-bottom: clamp(2rem, 6vw, 3.5rem); }
+
+  /* Hero — compact */
+  #home h1 { font-size: clamp(2.2rem, 10.5vw, 3.8rem) !important; line-height: 1.08 !important; }
+  #home p { font-size: 0.98rem !important; }
+
+  /* About h2 */
+  #about h2 { font-size: clamp(2rem, 9vw, 3.2rem) !important; }
+
+  /* Products 2 cols → 1 col on phone */
+  #products .grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+
+  /* Industries 2 cols → 1 col on phone */
+  #industries .grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+
+  /* Card padding more compact */
+  #products .grid > *, #industries .grid > *, #quality .grid > * {
+    padding: 18px !important;
+  }
+
+  /* Nav logo smaller on phone */
+  nav [class*="text-"][class*="font-serif"] { font-size: clamp(1.2rem, 5vw, 1.6rem) !important; }
+  nav { padding-top: 12px !important; padding-bottom: 12px !important; }
+
+  /* Eyebrow pills — compact */
+  .inline-flex[class*="rounded-full"] {
+    font-size: 0.7rem !important;
+    padding: 6px 12px !important;
+  }
+
+  /* Stats row — wrap and center */
+  .stats-row {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1.25rem !important;
+  }
+  .stats-row > * {
+    flex: 1 1 calc(50% - 0.75rem);
+    min-width: 0;
+  }
+
+  /* FAQ headings tighter */
+  #faq h2 { font-size: clamp(1.8rem, 8vw, 2.8rem) !important; }
+  #faq [style*="font-size: clamp(16rem"],
+  #faq [style*="clamp(16rem"] { font-size: clamp(6rem, 32vw, 12rem) !important; }
+
+  /* Contact heading */
+  #contact h2 { font-size: clamp(1.9rem, 8.5vw, 3rem) !important; }
+
+  /* Footer PINE/PACK compact */
+  .pp-ftr-size { font-size: clamp(2.6rem, 20vw, 7rem) !important; }
+
+  /* Ambient orbs smaller */
+  .ambient-orb-1 { width: 220px !important; height: 220px !important; filter: blur(40px) !important; }
+  .ambient-orb-2 { width: 200px !important; height: 200px !important; filter: blur(42px) !important; }
+
+  /* Button/CTA sizing */
+  a[href^="#contact"], a[href^="tel"], a[href^="mailto"],
+  #contact button[type="submit"],
+  #home a.inline-flex {
+    padding: 12px 20px !important;
+    font-size: 0.85rem !important;
+    min-height: 48px;
+  }
+
+  /* Fix any inline padding-left/right clamps on section children */
+  [style*="paddingLeft: 'clamp"],
+  [style*="paddingRight: 'clamp"] {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+}
+
+/* ── SMALL PHONE (≤480px) ──────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .section-container { padding-left: 16px !important; padding-right: 16px !important; }
+
+  #home h1 { font-size: clamp(2rem, 11vw, 3.2rem) !important; }
+  #about h2 { font-size: clamp(1.8rem, 9.5vw, 2.6rem) !important; }
+  #quality h2, #quality h1 { font-size: clamp(1.8rem, 9vw, 2.8rem) !important; }
+  #contact h2 { font-size: clamp(1.7rem, 9vw, 2.5rem) !important; }
+
+  /* Stats row — single column to keep numbers readable */
+  .stats-row { flex-direction: column !important; align-items: center !important; gap: 1rem !important; }
+  .stats-row > * { flex: 1 1 100%; width: 100%; text-align: center; }
+
+  /* Cards get minimal padding */
+  #products .grid > *, #industries .grid > *, #quality .grid > *, #faq article {
+    padding: 14px !important;
+  }
+
+  /* Nav logo even smaller */
+  nav [class*="text-"][class*="font-serif"] { font-size: 1.1rem !important; }
+
+  /* Footer giant text */
+  .pp-ftr-size { font-size: clamp(2.2rem, 22vw, 5.5rem) !important; }
+
+  /* Mobile drawer takes full width for small phones */
+  nav [style*="width: 'min(320px"],
+  nav [style*="width: 'min(340px"] { width: min(300px, 92vw) !important; }
+}
+
+/* ── ULTRA NARROW (≤380px) ─────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .section-container { padding-left: 12px !important; padding-right: 12px !important; }
+  section { padding-top: clamp(1.5rem, 5vw, 2.5rem); padding-bottom: clamp(1.5rem, 5vw, 2.5rem); }
+
+  #home h1 { font-size: clamp(1.8rem, 11vw, 2.6rem) !important; }
+  #about h2, #quality h2, #contact h2 { font-size: clamp(1.5rem, 9vw, 2.2rem) !important; }
+
+  /* Tighter button padding */
+  a[href^="#contact"], a[href^="tel"], a[href^="mailto"],
+  #contact button[type="submit"],
+  #home a.inline-flex {
+    padding: 10px 16px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Cards extremely compact */
+  #products .grid > *, #industries .grid > *, #quality .grid > *, #faq article {
+    padding: 12px !important;
+  }
+
+  .pp-ftr-size { font-size: clamp(1.8rem, 22vw, 4.2rem) !important; }
+}
+
+/* ── LANDSCAPE PHONE ORIENTATION ───────────────────────────────────────── */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  #home { min-height: 100vh !important; padding-top: 70px !important; padding-bottom: 30px !important; }
+  #home h1 { font-size: clamp(2rem, 7vw, 3.2rem) !important; }
+  #home p { font-size: 0.9rem !important; }
+  section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .ambient-orb-1, .ambient-orb-2 { display: none !important; }
+}
+
+/* ── TOUCH-DEVICE POLISH ───────────────────────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover transforms that look broken on tap */
+  .card-shine-wrap:hover::after { animation: none !important; }
+  .glass-top:hover { background: rgba(10, 9, 14, 0.84); border-color: rgba(184, 150, 46, 0.38); }
+
+  /* All interactive elements get generous hit areas */
+  button, a[href], input[type="submit"] { min-height: 44px; }
+
+  /* Cursor glow off on touch */
+  .cursor-glow { display: none !important; }
+}
+
+/* ── GLOBAL IMAGE/MEDIA SAFETY ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* Fixed full-screen canvas backgrounds must not exceed viewport */
+  canvas[style*="position: fixed"],
+  canvas[style*="position:fixed"],
+  [style*="position: 'fixed'"][style*="inset"] {
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+  }
+}
+
+/* ── FORM FIELD MOBILE POLISH ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px !important;  /* prevents iOS auto-zoom on focus */
+    border-radius: 10px !important;
+  }
+  textarea { min-height: 120px !important; }
+  label { font-size: 0.82rem !important; }
+}
+
+/* ── PRINT / FINAL SAFETY ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Any element with an inline width larger than viewport gets clamped */
+  [style*="width:"][style*="px"] { max-width: 100% !important; }
+
+  /* Tables (rare but safe) */
+  table { display: block; overflow-x: auto; max-width: 100%; }
+
+  /* Prevent fixed backdrops from creating black bars */
+  .glass-far, .glass-mid, .glass-near, .glass-top {
+    max-width: 100%;
+  }
+}
+
+/* ╔═══════════════════════════════════════════════════════════════════════════╗
+   ║  FINAL MOBILE SPACING POLISH — container, paragraph, heading, line, btn   ║
+   ║  Guarantees proper breathing room on every mobile breakpoint.             ║
+   ║  Applied last so it overrides any earlier rule. Desktop ≥1025px untouched.║
+   ╚═══════════════════════════════════════════════════════════════════════════╝ */
+
+/* ── BASE MOBILE (≤ 768px) — RHYTHM FOR ALL SECTIONS ─────────────────────── */
+@media (max-width: 768px) {
+
+  /* === 1. SECTION CONTAINERS — vertical breathing room between blocks === */
+  section {
+    padding-top:    clamp(3rem, 9vw, 5rem) !important;
+    padding-bottom: clamp(3rem, 9vw, 5rem) !important;
+  }
+  /* Hero keeps its full-viewport rule */
+  section#home { padding-top: 0 !important; padding-bottom: 0 !important; }
+
+  /* Container inner padding — never touch screen edges */
+  .section-container,
+  section > div.section-container,
+  section > div > div.section-container {
+    padding-left:  clamp(18px, 5vw, 28px) !important;
+    padding-right: clamp(18px, 5vw, 28px) !important;
+  }
+
+  /* === 2. HEADING SPACING — always give air after every headline === */
+  section h1,
+  section h2 {
+    margin-bottom: clamp(1rem, 3vw, 1.75rem);
+    line-height: 1.08;
+  }
+  section h3 {
+    margin-bottom: clamp(0.6rem, 2vw, 1rem);
+    line-height: 1.25;
+  }
+  section h4 {
+    margin-bottom: clamp(0.5rem, 1.6vw, 0.85rem);
+    line-height: 1.3;
+  }
+
+  /* Heading directly followed by a paragraph — extra breathing room */
+  section h1 + p,
+  section h2 + p,
+  section h3 + p {
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
+  }
+
+  /* === 3. PARAGRAPH SPACING — consistent vertical rhythm === */
+  section p {
+    margin-top: 0;
+    margin-bottom: clamp(1rem, 2.6vw, 1.5rem);
+    line-height: 1.75;
+  }
+  /* Last paragraph in a block doesn't push its parent */
+  section p:last-child { margin-bottom: 0; }
+
+  /* Paragraphs inside cards/forms stay compact */
+  #products .grid > * p,
+  #industries .grid > * p,
+  #quality .grid > * p,
+  #faq article p,
+  #services .grid > * p,
+  #contact form p {
+    margin-bottom: 0.75rem;
+    line-height: 1.65;
+  }
+
+  /* === 4. DECORATIVE HAIR-LINES / DIVIDERS — vertical breathing === */
+  section .h-px,
+  section div[class*="h-[1px]"],
+  section div[style*="height: 1px"],
+  section div[style*="height:1px"],
+  section div[style*="height: '1px'"],
+  section div[style*="height: 2px"],
+  section div[style*="height:2px"],
+  section div[style*="height: '2px'"] {
+    margin-top: clamp(0.9rem, 2.4vw, 1.5rem);
+    margin-bottom: clamp(0.9rem, 2.4vw, 1.5rem);
+  }
+  /* Don't break horizontal hairlines inside inline flex rows (eyebrow lines etc) */
+  section .flex > .h-px,
+  section .flex > div[style*="height: 1px"],
+  section .flex > div[style*="height:1px"],
+  section .inline-flex > .h-px,
+  section .inline-flex > div[style*="height: 1px"] {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  /* Keep progress bar and nav border flush to the top */
+  nav + *, .fixed.top-0 + * { margin-top: 0; }
+
+  /* === 5. BUTTONS / CTA PILLS — spacing and rhythm === */
+  section a[href^="#contact"],
+  section a[href^="tel"],
+  section a[href^="mailto"],
+  section button[type="submit"],
+  section a.inline-flex[class*="font-mono"],
+  section button.inline-flex {
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
+    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+    min-height: 48px;
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+    padding-left:  clamp(20px, 5vw, 28px) !important;
+    padding-right: clamp(20px, 5vw, 28px) !important;
+  }
+  /* Buttons inside rows should not double-space */
+  section .flex > a[href^="#contact"],
+  section .flex > a[href^="tel"],
+  section .flex > a[href^="mailto"],
+  section .flex > button[type="submit"],
+  section .inline-flex > a[href^="#contact"],
+  section .inline-flex > a[href^="tel"],
+  section .inline-flex > a[href^="mailto"] {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* CTA rows — ensure the stack has comfortable gap */
+  #home .flex.flex-wrap.items-center.justify-center,
+  #about .flex.flex-wrap,
+  #contact .flex.flex-wrap {
+    row-gap: 14px !important;
+    column-gap: 14px !important;
+  }
+
+  /* === 6. EYEBROW / TAG PILLS — proper breathing above & below === */
+  section .inline-flex[class*="rounded-full"],
+  section span[style*="border-radius:999"],
+  section span[style*="borderRadius: 999"],
+  section div[style*="border-radius:999"],
+  section div[style*="borderRadius: 999"] {
+    margin-top: clamp(0.25rem, 1vw, 0.5rem);
+    margin-bottom: clamp(0.85rem, 2.4vw, 1.35rem);
+  }
+  /* Exception: buttons inside rows keep their flex spacing, not this rule */
+  section .flex > .inline-flex[class*="rounded-full"],
+  section .inline-flex[class*="rounded-full"] > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* === 7. GRID GAPS — always have comfortable space between cards === */
+  #products .grid,
+  #industries .grid,
+  #quality .grid,
+  #faq .grid,
+  #services .grid,
+  #contact .grid {
+    row-gap: clamp(14px, 3.5vw, 22px) !important;
+    column-gap: clamp(12px, 3vw, 18px) !important;
+  }
+
+  /* === 8. CARDS — internal padding floors & spacing between children === */
+  #products .grid > *,
+  #industries .grid > *,
+  #quality .grid > *,
+  #faq article,
+  #services .grid > * {
+    padding: clamp(16px, 4vw, 22px) !important;
+  }
+  #products .grid > * > * + *,
+  #industries .grid > * > * + *,
+  #quality .grid > * > * + *,
+  #faq article > * + *,
+  #services .grid > * > * + * {
+    margin-top: clamp(8px, 2vw, 14px);
+  }
+
+  /* === 9. STAT ROWS / NUMBER BLOCKS — stacked with breathing === */
+  .stats-row,
+  section .flex[style*="borderTop"][style*="borderBottom"] {
+    padding-top: clamp(1rem, 3vw, 1.5rem) !important;
+    padding-bottom: clamp(1rem, 3vw, 1.5rem) !important;
+  }
+
+  /* === 10. SPACE BEFORE NEXT BLOCK AFTER A HEADING GROUP === */
+  section h1 + *,
+  section h2 + *,
+  section h3 + * {
+    /* Only apply if the sibling isn't already a button we already spaced */
+  }
+
+  /* Images inside sections — bottom margin so captions have air */
+  section img { margin-bottom: clamp(0.5rem, 1.5vw, 1rem); }
+
+  /* Form labels + inputs — vertical rhythm inside the contact form */
+  #contact form label { margin-bottom: 6px; display: inline-block; }
+  #contact form input,
+  #contact form textarea,
+  #contact form select {
+    margin-bottom: clamp(12px, 3vw, 18px) !important;
+  }
+  #contact form label + input,
+  #contact form label + textarea {
+    margin-top: 2px;
+  }
+
+  /* Navigation drawer links — vertical breathing between items */
+  nav .flex.flex-col.gap-1 > a { padding-top: 14px !important; padding-bottom: 14px !important; }
+}
+
+/* ── STANDARD PHONE (≤ 640px) — EXTRA TIGHTENING ────────────────────────── */
+@media (max-width: 640px) {
+  section {
+    padding-top:    clamp(2.5rem, 8vw, 4rem) !important;
+    padding-bottom: clamp(2.5rem, 8vw, 4rem) !important;
+  }
+
+  /* Headings get slightly tighter margin on small screens to save space */
+  section h1 { margin-bottom: clamp(0.85rem, 2.8vw, 1.5rem); }
+  section h2 { margin-bottom: clamp(0.85rem, 2.8vw, 1.5rem); }
+
+  /* Paragraphs — shorter margin on phone */
+  section p { margin-bottom: clamp(0.85rem, 2.4vw, 1.25rem); line-height: 1.7; }
+
+  /* Buttons — full width-feeling pills inside centered stacks */
+  #home .flex.flex-wrap.items-center.justify-center > a,
+  #home .flex.flex-wrap.items-center.justify-center > button {
+    width: 100% !important;
+    max-width: 320px;
+    justify-content: center !important;
+  }
+
+  /* Hairlines — cap max breathing so tight sections don't sprawl */
+  section .h-px,
+  section div[style*="height: 1px"],
+  section div[style*="height:1px"] {
+    margin-top: clamp(0.75rem, 2vw, 1.15rem);
+    margin-bottom: clamp(0.75rem, 2vw, 1.15rem);
+  }
+
+  /* Stats row — each stat gets its own breathing row */
+  section .flex[style*="borderTop"][style*="borderBottom"] {
+    flex-direction: column !important;
+  }
+  section .flex[style*="borderTop"][style*="borderBottom"] > * {
+    padding: 1rem 0 !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(184,150,46,0.18) !important;
+    text-align: center;
+  }
+  section .flex[style*="borderTop"][style*="borderBottom"] > *:first-child {
+    border-top: none !important;
+  }
+
+  /* Eyebrow chip — center and breathe */
+  section .inline-flex[class*="rounded-full"] {
+    margin-bottom: clamp(1rem, 2.8vw, 1.5rem);
+  }
+
+  /* Section container inner padding */
+  .section-container { padding-left: 18px !important; padding-right: 18px !important; }
+}
+
+/* ── SMALL PHONE (≤ 480px) — VERY COMPACT ───────────────────────────────── */
+@media (max-width: 480px) {
+  section {
+    padding-top:    clamp(2rem, 7vw, 3.25rem) !important;
+    padding-bottom: clamp(2rem, 7vw, 3.25rem) !important;
+  }
+
+  .section-container { padding-left: 16px !important; padding-right: 16px !important; }
+
+  section h1 { margin-bottom: 0.85rem; }
+  section h2 { margin-bottom: 0.85rem; }
+  section h3 { margin-bottom: 0.6rem; }
+  section p  { margin-bottom: 0.9rem; line-height: 1.65; }
+
+  section .h-px,
+  section div[style*="height: 1px"],
+  section div[style*="height:1px"] {
+    margin-top: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  /* Buttons — tighter padding, still 44px+ tall for tap */
+  section a[href^="#contact"],
+  section a[href^="tel"],
+  section a[href^="mailto"],
+  section button[type="submit"],
+  section a.inline-flex[class*="font-mono"] {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    font-size: 0.78rem !important;
+    margin-top: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Eyebrow chip — breathe */
+  section .inline-flex[class*="rounded-full"] {
+    margin-bottom: 1rem;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+
+  /* Cards — tight but never less than comfortable */
+  #products .grid > *,
+  #industries .grid > *,
+  #quality .grid > *,
+  #faq article,
+  #services .grid > * {
+    padding: 16px !important;
+  }
+
+  /* Grid gaps */
+  #products .grid,
+  #industries .grid,
+  #quality .grid,
+  #faq .grid,
+  #services .grid {
+    row-gap: 14px !important;
+    column-gap: 12px !important;
+  }
+}
+
+/* ── ULTRA NARROW (≤ 380px) — FINAL SAFETY NET ──────────────────────────── */
+@media (max-width: 380px) {
+  .section-container { padding-left: 14px !important; padding-right: 14px !important; }
+  section { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+
+  section h1 { margin-bottom: 0.75rem; }
+  section h2 { margin-bottom: 0.75rem; }
+  section h3 { margin-bottom: 0.55rem; }
+  section p  { margin-bottom: 0.8rem; }
+
+  section .h-px,
+  section div[style*="height: 1px"],
+  section div[style*="height:1px"] {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  section a[href^="#contact"],
+  section a[href^="tel"],
+  section a[href^="mailto"],
+  section button[type="submit"],
+  section a.inline-flex[class*="font-mono"] {
+    padding-top: 11px !important;
+    padding-bottom: 11px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    font-size: 0.74rem !important;
+  }
+
+  #products .grid > *,
+  #industries .grid > *,
+  #quality .grid > *,
+  #faq article,
+  #services .grid > * {
+    padding: 14px !important;
+  }
+}
+
+/* ── ADJACENT SIBLING RHYTHM — spacing between major content blocks ────── */
+@media (max-width: 768px) {
+  /* Any major content block follower gets top margin */
+  section .section-container > * + *,
+  section > div > div > * + * {
+    margin-top: clamp(1rem, 3vw, 1.75rem);
+  }
+  /* Grids and form rows already have their own gap — don't double margin */
+  section .section-container > .grid + *,
+  section .section-container > * + .grid {
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+  }
+}
+
+/* ╔═══════════════════════════════════════════════════════════════════════════╗
+   ║  FOOTER FIX — neutralize inherited button styling, tidy nav row layout    ║
+   ║  Older global rules target a[href^="#contact"|"tel"|"mailto"] without a   ║
+   ║  section scope, which was turning the footer's CONTACT link into a pill.  ║
+   ╚═══════════════════════════════════════════════════════════════════════════╝ */
+
+/* Reset — footer links are inline text, NEVER pills (all viewports) */
+footer a[href^="#contact"],
+footer a[href^="tel"],
+footer a[href^="mailto"],
+footer a {
+  padding: 0 !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  display: inline !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Re-apply font-mono nav link size & weight — undoes the 0.78–0.85rem bleed */
+footer a[href^="#contact"],
+footer a[href^="tel"],
+footer a[href^="mailto"] {
+  font-size: inherit !important;
+}
+
+/* ── FOOTER MOBILE LAYOUT (≤ 768px) ──────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Footer info row: stack in 3 clean rows (brand / contacts / nav) */
+  footer .flex.flex-wrap.items-center.justify-between {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+    text-align: center !important;
+    padding: 18px 16px !important;
+  }
+  /* Hide vertical dividers when stacked — they become awkward horizontal bars */
+  footer .flex.flex-wrap.items-center.justify-between > span[style*="width: 1px"],
+  footer .flex.flex-wrap.items-center.justify-between > span.hidden {
+    display: none !important;
+  }
+
+  /* Contact inline row (phone · email) — center on mobile */
+  footer .flex.items-center.gap-4.flex-wrap {
+    justify-content: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Nav link row — evenly spaced, all same size, wraps cleanly */
+  footer .flex.items-center.gap-4.flex-wrap:last-child,
+  footer nav .flex.items-center.flex-wrap {
+    justify-content: center !important;
+    gap: 14px 18px !important;
+    row-gap: 12px !important;
+  }
+  footer .flex.items-center.gap-4.flex-wrap a {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.22em !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: none !important;
+    border: none !important;
+    line-height: 1.4 !important;
+    color: rgba(245,232,199,0.7) !important;
+  }
+
+  /* Bottom bar — badge + copyright, stacked and centered */
+  footer > div:last-child.flex {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    text-align: center !important;
+  }
+
+  /* Giant PINE / PACK block — keep it contained */
+  footer .pp-ftr-block { text-align: center !important; }
+}
+
+/* ── FOOTER SMALL PHONE (≤ 480px) — tighter nav pill spacing ────────────── */
+@media (max-width: 480px) {
+  footer .flex.items-center.gap-4.flex-wrap a {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.18em !important;
+  }
+  footer .flex.items-center.gap-4.flex-wrap {
+    gap: 10px 14px !important;
+  }
+}

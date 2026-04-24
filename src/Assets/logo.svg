@@ -1,0 +1,23 @@
+<svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- PP double monogram mark -->
+
+  <!-- Outer P -->
+  <polyline points="10,58 10,10 34,10 34,34 10,34"
+    stroke="#B8962E" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+
+  <!-- Inner P (offset right + down) -->
+  <polyline points="20,58 20,20 42,20 42,44 20,44"
+    stroke="#B8962E" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+
+  <!-- PINE PACK text -->
+  <text x="60" y="38"
+    font-family="'Outfit', 'Helvetica Neue', Arial, sans-serif"
+    font-weight="700" font-size="14" letter-spacing="3"
+    fill="#B8962E" text-anchor="start">PINE PACK</text>
+
+  <!-- TIMBER text -->
+  <text x="61" y="54"
+    font-family="'Outfit', 'Helvetica Neue', Arial, sans-serif"
+    font-weight="300" font-size="9" letter-spacing="5"
+    fill="#B8962E" text-anchor="start" opacity="0.7">TIMBER</text>
+</svg>
